@@ -1,11 +1,12 @@
 {
   "name": "deckhub",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "description": "Supervisor y centro retro para Steam Deck: panel web + plugin de Decky Loader",
   "type": "module",
   "scripts": {
     "build": "rollup -c",
-    "watch": "rollup -c -w"
+    "watch": "rollup -c -w",
+    "test": "node --test tests/*.test.cjs"
   },
   "license": "MIT",
   "devDependencies": {

@@ -1,12 +1,13 @@
 import { ButtonItem, Field, Navigation, PanelSection, PanelSectionRow, ToggleField, staticClasses } from "@decky/ui";
 import { callable, definePlugin, toaster } from "@decky/api";
-import { useEffect, useState } from "react";
-import { FaHeartbeat } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { FaCopy, FaHeartbeat } from "react-icons/fa";
 import qrcode from "qrcode-generator";
 import { downloadAll, pendingDownloads, startDownloads } from "./downloads";
 import { initLanguage, t } from "./i18n";
 import { startLibraryReport } from "./library";
 import { startShortcutSync } from "./shortcuts";
+import { ControllerTesting } from "./controller-test";
 
 type Status = { ok: true; data: any } | { ok: false; error: string };
 
@@ -136,6 +137,8 @@ function Access() {
   const [access, setAccess] = useState<AccessInfo | null>(null);
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [copying, setCopying] = useState(false);
+  const copyLabel = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     getAccess().then(setAccess);
   }, []);
@@ -181,6 +184,29 @@ function Access() {
             {t("showToken")}
           </ButtonItem>
         )}
+      </PanelSectionRow>
+      <PanelSectionRow>
+        <ButtonItem
+          layout="below"
+          disabled={copying || !access?.token}
+          onClick={async () => {
+            if (!access?.token) return;
+            setCopying(true);
+            try {
+              // Decky renders this button in a different Steam window.
+              const clipboard = copyLabel.current?.ownerDocument.defaultView?.navigator.clipboard;
+              if (!clipboard) throw new Error("Clipboard unavailable");
+              await clipboard.writeText(access.token);
+              toaster.toast({ title: "DeckHub", body: t("tokenCopied") });
+            } catch {
+              toaster.toast({ title: "DeckHub", body: t("tokenCopyFailed") });
+            } finally {
+              setCopying(false);
+            }
+          }}
+        >
+          <span ref={copyLabel}><FaCopy aria-hidden="true" /> {t("copyToken")}</span>
+        </ButtonItem>
       </PanelSectionRow>
     </PanelSection>
   );
@@ -335,7 +361,7 @@ export default definePlugin(() => {
   return {
     name: "DeckHub",
     titleView: <div className={staticClasses.Title}>DeckHub</div>,
-    content: <Content />,
+    content: <><ControllerTesting /><Content /></>,
     icon: <FaHeartbeat />,
     onDismount: () => {
       clearTimeout(updateTimer);

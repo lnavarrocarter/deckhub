@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.14.0 (2026-11-30)
+
+- Botón «Copiar token» en el menú rápido, con confirmación y acceso al portapapeles de la ventana correcta de Steam.
+- Vista «Prueba de mandos» en Decky: selector de mando, botones iluminados e historial de pulsaciones, ambos sticks y porcentajes de gatillos mediante el flujo de entrada crudo de Steam.
+- Mantén B durante dos segundos para cerrar la prueba. No modifica las asignaciones del juego.
+- Pruebas automatizadas del estado de controles y de la apertura y limpieza de suscripciones.
+
 ## 0.13.1 (2026-10-29)
 
 - El servicio de DeckHub queda habilitado después de actualizar (antes, la desinstalación de la versión anterior lo dejaba deshabilitado y solo arrancaba cuando Decky cargaba el plugin).
