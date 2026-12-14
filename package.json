@@ -3,6 +3,7 @@
   "version": "0.14.0",
   "description": "Supervisor y centro retro para Steam Deck: panel web + plugin de Decky Loader",
   "type": "module",
+  "repository": "https://github.com/lnavarrocarter/deckhub",
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c -w",
